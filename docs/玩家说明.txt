@@ -1,0 +1,51 @@
+侦探杀 · 案卷   Dupery Casebook   v1.0.0
+Windows 10 / 11  |  Steam 1.0.17  |  Build 27293185  |  简体中文
+非官方免费 Mod
+
+安装
+1. 完全退出游戏，建议先备份下方的存档目录。
+2. 解压 Windows 发布包，双击 DuperyCasebook.exe。
+3. 核对目录，点「安装案卷」。进入案件后按 H 查阅。
+
+找不到游戏时，在 Steam 库中右键游戏，选「管理 → 浏览本地文件」。
+在安装器里点「浏览」，选择这个文件夹中的 Dupery.exe。
+检测到多个副本时，请先选择要管理的目录。
+
+卸载和更新
+退出游戏，用同一个安装器点「卸载并恢复原版」。
+检测到受支持的旧版或部分残留时，可点「更新或修复」。
+安装器不会清空存档、案卷或原版备份。删除安装器不会卸载 Mod。
+游戏更新后如果提示不兼容，请等待适配，不要用旧备份覆盖新版。
+需要恢复当前 Steam 官方文件时，可在游戏属性的「已安装文件」中验证完整性。
+验证可能影响其他 Mod，也可能留下额外 DLL。请先备份。
+
+常用操作
+H             打开或关闭案卷，悬停角色时打开该角色的记录
+Ctrl+F        搜索角色、编号、规则或牌面，例如 #3、赌王、红桃Q
+连锁          逐项查看触发关系，2→3 表示第 2 项触发第 3 项
+回看          查看每一步结束时的局面，用左右方向键切换
+Esc           返回列表或关闭案卷
+
+记录范围
+发言按原话保存，可能包含谎言。未公开来源在游戏揭晓后才可能补记。
+读档后，未揭晓来源和延期响钟的关联可能丢失。旧版本遗漏的过程无法补录。
+存档和案卷位于以下目录，可将整行粘贴到资源管理器地址栏打开。
+%USERPROFILE%\AppData\LocalLow\Gilded Rune Games\Dupery
+案卷保存在其 DuperyHistory 子目录。游戏正常保存时会记录案卷编号和位置。
+
+安装器会改动什么
+仅在所选游戏的 Dupery_Data\Managed 下处理下列文件。
+Assembly-CSharp.dll                                    在本机生成补丁，卸载恢复
+Assembly-CSharp.dll.dupery-history-27293185.original    保留本版原版备份
+DuperyHistoryMod.dll                                   模组功能，卸载时移除
+DuperyHistoryMod.install.json                          安装清单，卸载时移除
+识别到旧版辅助文件时会另存 .legacy-1B6C68C7 备份。
+如游戏文件被占用，请退出游戏后重试。如提示备份损坏，请保留现场并检查原版文件。
+安装器未做代码签名。请从可信的 GitHub Releases 下载，核对 SHA-256。
+运行需 Windows 的 .NET Framework 4.8。无需安装 .NET SDK、BepInEx 或其他 Mod 加载器。
+
+反馈
+请在发布仓库的 Issues 附上游戏版本、Mod 版本、相关角色和复现步骤。
+请勿公开存档、完整日志或游戏程序集。
+自有代码与第三方组件许可见 LICENSE 和 THIRD-PARTY-NOTICES.txt。
+游戏许可协议 https://store.steampowered.com/eula/3845070_eula_0
