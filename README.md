@@ -1,65 +1,56 @@
-# 侦探杀 · 案卷　Dupery Casebook
+<h1 align="center">侦探杀 · 案卷</h1>
 
-**把记忆交给案卷，把推理留给玩家。**
+<p align="center">
+  在《侦探杀：罪恶之城》里按 <kbd>H</kbd>，翻看这局的发言、换牌和连锁记录。
+</p>
 
-《侦探杀：罪恶之城》的非官方中文 Mod。按 **H** 查角色原话、换牌前后、连锁效果和每一步结束时的局面。
+<p align="center">
+  <strong><a href="https://github.com/Schwi2333/DuperyCasebook/releases/download/v1.0.0/DuperyCasebook-v1.0.0-windows.zip">下载 Windows 安装包</a></strong>　·　<a href="https://github.com/Schwi2333/DuperyCasebook/releases/latest">版本说明</a>　·　<a href="https://github.com/Schwi2333/DuperyCasebook/issues">反馈问题</a><br>
+  <sub>非官方 Mod　／　Windows 10、11　／　Steam 1.0.17</sub>
+</p>
 
-**Windows 10 / 11 · Steam 1.0.17 · Build 27293185 · v1.0.0**
+![回看第 1 步，赌狗换了两张牌，「左抽」又换了一次左手牌](docs/images/pointer-replay-1600.png)
 
-[安装与卸载](#安装与卸载) · [如何查案](#如何查案) · [更新记录](CHANGELOG.md) · [开发与测试](docs/开发.md)
+**刚换到的 ♦Q 怎么没了？** 调查赌狗时，左手的 ♣6 换成了 ♦Q，紧接着「左抽」又把它换成了 ♣3。点「回看」，两次换牌都能看到。
 
-![案卷主界面，按操作分组，顶部可搜索和筛选](docs/images/pointer-journal-1600.png)
+## 查记录
 
-## 安装与卸载
-
-1. 在本仓库的 **Releases** 页面下载 **`DuperyCasebook-v1.0.0-windows.zip`**。GitHub 的 **Source code** 和 **Download ZIP** 仅含源码。
-2. 退出游戏，备份存档，解压下载的文件。双击 **`DuperyCasebook.exe`**。
-3. 核对游戏目录，点 **安装案卷**。进入案件后按 **H**，也可以点画面上方的「案卷」。
-
-![安装器示意，路径为示例](docs/images/setup.png)
-
-安装器会查找 Steam 和各个游戏库。发现多个副本时，从下拉框中选一个。没有找到时，点「浏览」选择游戏目录中的 `Dupery.exe`。也可从 Steam 库右键游戏，点「管理 → 浏览本地文件」查看位置。
-
-**卸载**时先退出游戏，再打开同一个安装器，点 **卸载并恢复原版**。游戏存档、案卷记录和原版备份都会保留。删掉安装器不会卸载 Mod。
-
-安装器使用 Windows 的 .NET Framework 4.8，运行时无需下载组件、安装开发工具或手动复制 DLL。安装器未做代码签名。请从可信来源下载并核对发布页 SHA-256。
-
-## 如何查案
-
-| 想查什么 | 怎么操作 |
-| --- | --- |
-| 某人之前说过什么 | 悬停约 1 秒看摘要，按 H 打开该角色的记录。已调查且无可用技能的角色可左键翻页。 |
-| 哪张牌被谁换走 | 选「手牌」，查看左右手各自的旧牌和新牌。同一操作里多次换牌按先后排列。 |
-| 谁触发了哪条规则 | 选「连锁」。左边的 2→3 和 2→4 表示第 2 项分别触发第 3、4 项。 |
-| 谁被改成了实际目标 | 「技能」保留最初的选择，「连锁」列出可确认的改指和结果。 |
-| 当时的牌面和资源 | 点「回看」，用 ← / → 切换步骤。回看只读，游戏进度保持不变。 |
-| 快速找人、找牌 | 按 Ctrl+F，输入 `#7`、`梅花6`、`♣6` 或规则名。编号精确匹配，「连锁」保留匹配步骤的上下文。 |
-| 回到刚才的位置 | 按 Esc 返回列表，再按一次关闭。支持滚轮、拖动和 Page Up / Page Down。 |
-
-### 为什么筹码没变，角色却说扣了钱？
-
-在这局测试里，赌王换牌后触发「尊贵手牌」，「风险回报」又让收支翻倍。筹码经历了 **76 → 106 → 136 → 106 → 76**。主列表显示收支抵消，「连锁」能查到每一笔。
-
-![同一步的奖励和扣款](docs/images/balance-chain.png)
+- **查原话**　鼠标放在角色上按 <kbd>H</kbd>，直接看他说过什么。案卷照录原话，真假得自己判断。
+- **找一张牌**　按 <kbd>Ctrl</kbd> + <kbd>F</kbd> 搜 `梅花6` 或 `♣6`。也可以搜角色编号，比如 `#3`。
+- **追连锁**　点「连锁」看谁触发了什么。左边的 `2 → 3` 表示第 2 项触发了第 3 项。
+- **看当时的局面**　点「回看」，用 <kbd>←</kbd> <kbd>→</kbd> 前后翻。不会改变游戏进度。
 
 <details>
-<summary>更多实机截图 · 水雷连锁与局面回看</summary>
+<summary>实机截图 · 查发言、换牌和筹码收支</summary>
 
-![一次引爆，多次声望变化](docs/images/mine-chain.png)
-![回看当时局面](docs/images/pointer-replay-1600.png)
+![按调查顺序查看角色发言和换牌记录](docs/images/pointer-journal-1600.png)
+
+赌王发动技能前后都是 76 筹码。点开「连锁」才发现，中间加了两次 30，又扣了两次 30。
+
+![赌王换牌后，「尊贵手牌」和「风险回报」相继触发](docs/images/balance-chain.png)
 
 </details>
 
-## 记录范围与兼容性
+## 安装与卸载
 
-- 案卷按案件保存在本机。存档目录为 `%USERPROFILE%\AppData\LocalLow\Gilded Rune Games\Dupery`，案卷文件在其中的 `DuperyHistory` 子目录。迁移时请一并备份。Mod 会在游戏正常保存时写入案卷编号和记录位置。
-- 原版发言可能包含谎言。案卷保留当时的说法，不判断谁说了真话。尚未公开的来源显示为「来源未明」，符合条件的关联会在游戏揭晓后补记。
-- 未揭晓的来源和跨步响钟安排只在连续游玩期间暂存。中途退出再读档，可能无法补齐这些关联。安装前未被记录的事件也无法追溯。
-- 安装器在本机校验原版并生成补丁。修改范围、恢复方法及常见问题见[玩家说明](docs/玩家说明.txt)。如其他 Mod 也改写游戏主程序集，可能无法共存。
-- Steam 更新可能导致 Mod 失效。遇到版本不符提示时请等待适配，避免手动覆盖新版游戏文件。
+1. 退出游戏，建议先备份存档。解压 [Windows 安装包](https://github.com/Schwi2333/DuperyCasebook/releases/download/v1.0.0/DuperyCasebook-v1.0.0-windows.zip)，双击 `DuperyCasebook.exe`。
+2. 确认安装器找到的游戏目录，点「安装案卷」。如果没找到，点「浏览」选 `Dupery.exe`。
+3. 进入案件，按 <kbd>H</kbd> 或点画面上方的「案卷」。
 
-## 许可与致谢
+**卸载**时退出游戏，再打开安装器，点「卸载并恢复原版」。存档和案卷都会保留。
 
-由玩家设计和测试，代码使用 AI 辅助开发。项目自有代码按 [MIT](LICENSE) 许可发布。安装器使用 [Mono.Cecil](THIRD-PARTY-NOTICES.txt)。截图仅用于展示，游戏、美术和相关商标归原权利人所有。游戏相关使用和分发须遵守[游戏许可协议](https://store.steampowered.com/eula/3845070_eula_0)。
+<a name="记录范围与兼容性"></a>
+<details>
+<summary>记录范围与兼容性</summary>
 
-本项目免费发布，与游戏开发商及发行商无隶属关系。[在 Steam 查看游戏](https://store.steampowered.com/app/3845070/)。
+- 案卷从安装后开始记录。游戏还没揭晓的来源会显示「来源未明」。退出再读档后，有些记录可能查不到是谁触发的。
+- 目前支持 Steam 1.0.17（Build 27293185）。游戏更新或其他 Mod 改过同一文件时，安装器可能会提示版本不符，请勿强行覆盖。
+- 安装器未签名，需 .NET Framework 4.8。可用 [SHA256SUMS.txt](https://github.com/Schwi2333/DuperyCasebook/releases/download/v1.0.0/SHA256SUMS.txt) 校验下载的压缩包。
+
+</details>
+
+---
+
+[存档与排错](docs/玩家说明.txt) · [开发与测试](docs/开发.md) · [MIT](LICENSE) · [第三方许可](THIRD-PARTY-NOTICES.txt)
+
+<sub>代码使用 AI 辅助开发。游戏及截图中的美术归原权利人所有。</sub>
